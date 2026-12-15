@@ -1,6 +1,6 @@
-#
-# https://help.github.com/articles/dealing-with-line-endings/
-#
+# Enforce LF line endings for all text files
+*               text=auto eol=lf
+
 # Linux start script should use lf
 /gradlew        text eol=lf
 
@@ -9,4 +9,3 @@
 
 # Binary files should be left untouched
 *.jar           binary
-
