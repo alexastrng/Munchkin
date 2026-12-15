@@ -1,0 +1,169 @@
+{
+  "races": [
+    {
+      "id": "elfo",
+      "name": "Elfo",
+      "image": "",
+      "amount": 4,
+      "description": "Ha +1 ai tiri di fuga. Quando partecipa come aiutante, guadagna 1 livello per ogni mostro che aiuta a uccidere.",
+      "stats": {},
+      "abilities": [
+        {
+          "type": "ESCAPE_BONUS",
+          "amount": 1
+        },
+        {
+          "type": "GAIN_LEVEL_ON_ASSISTED_WIN",
+          "amount": 1,
+          "rewardPer": "MONSTER_KILLED"
+        }
+      ]
+    },
+    {
+      "id": "halfling",
+      "name": "halfling",
+      "image": "",
+      "amount": 4,
+      "description": "Può vendere un solo oggetto al doppio del suo valore per turno. Se fallisce il primo tiro di fuga contro un mostro, può scartare una carta per ritentare una volta.",
+      "stats": {},
+      "abilities": [
+        {
+          "type": "SALE_VALUE_MULTIPLIER",
+          "multiplier": 2,
+          "itemsPerActivation": 1,
+          "maxUses": 1,
+          "resetOn": "TURN_START"
+        },
+        {
+          "type": "REROLL_ESCAPE",
+          "trigger": "AFTER_FAILED_INITIAL_ESCAPE_ROLL",
+          "cardsPerActivation": 1,
+          "usesPerEscape": 1
+        }
+      ]
+    },
+    {
+      "id": "nano",
+      "name": "Nano",
+      "image": "",
+      "amount": 4,
+      "description": "Può tenere fino a 6 carte in mano al termine del turno e trasportare un numero illimitato di oggetti grandi.",
+      "stats": {},
+      "abilities": [
+        {
+          "type": "HAND_SIZE_LIMIT",
+          "maxCards": 6,
+          "checkedDuring": "TURN_END"
+        },
+        {
+          "type": "UNLIMITED_BIG_ITEMS"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "guerriero",
+      "name": "Guerriero",
+      "image": "",
+      "amount": 3,
+      "description": "La sua parte vince i pareggi in combattimento. Può scartare fino a 3 carte per combattimento e ottenere +1 per ciascuna.",
+      "stats": {},
+      "abilities": [
+        {
+          "type": "DISCARD_FOR_COMBAT_BONUS",
+          "usableDuring": ["COMBAT"],
+          "requiresCombatParticipation": true,
+          "cardsPerActivation": 1,
+          "maxCardsPerCombat": 3,
+          "bonusPerCard": 1
+        },
+        {
+          "type": "WIN_COMBAT_TIES"
+        }
+      ]
+    },
+    {
+      "id": "ladro",
+      "name": "Ladro",
+      "image": "",
+      "amount": 3,
+      "description": "Può scartare una carta per dare −2 a un altro combattente, una volta per bersaglio per combattimento. Può anche scartare una carta per tentare di rubare un oggetto piccolo a un altro giocatore, se nessuno dei due sta combattendo. Con 4 o più sul dado riesce, altrimenti perde un livello.",
+      "stats": {},
+      "abilities": [
+        {
+          "type": "BACKSTAB",
+          "usableDuring": ["COMBAT"],
+          "target": "OTHER_COMBATANT",
+          "cardsPerActivation": 1,
+          "combatBonus": -2,
+          "maxUsesPerTargetPerCombat": 1
+        },
+        {
+          "type": "STEAL_ITEM",
+          "target": "OTHER_PLAYER",
+          "itemSize": "SMALL",
+          "requiresUserOutOfCombat": true,
+          "requiresTargetOutOfCombat": true,
+          "cardsPerActivation": 1,
+          "dieSides": 6,
+          "minimumSuccessRoll": 4,
+          "levelsLostOnFailure": 1
+        }
+      ]
+    },
+    {
+      "id": "mago",
+      "name": "Mago",
+      "image": "",
+      "amount": 3,
+      "description": "Dopo un tiro di fuga può scartare fino a 3 carte per aggiungere +1 al tiro per ciascuna. In un combattimento a cui partecipa può scartare tutta la mano, con almeno 3 carte, per incantare un mostro. Il mostro viene scartato e, se tutti gli altri sono sconfitti, fornisce i suoi tesori ma nessun livello.",
+      "stats": {},
+      "abilities": [
+        {
+          "type": "DISCARD_FOR_ESCAPE_BONUS",
+          "trigger": "AFTER_ESCAPE_ROLL",
+          "maxCardsPerEscapeRoll": 3,
+          "bonusPerCard": 1
+        },
+        {
+          "type": "CHARM_MONSTER",
+          "usableDuring": ["COMBAT"],
+          "requiresCombatParticipation": true,
+          "targetCount": 1,
+          "minHandCards": 3,
+          "discardEntireHand": true,
+          "levelReward": 0,
+          "treasureReward": "MONSTER_TREASURES",
+          "rewardTiming": "AFTER_ALL_MONSTERS_DEFEATED"
+        }
+      ]
+    },
+    {
+      "id": "chierico",
+      "name": "Chierico",
+      "image": "",
+      "amount": 3,
+      "description": "Quando deve pescare carte scoperte, può sostituirne alcune o tutte con le carte in cima agli scarti del mazzo corrispondente e poi scartare dalla mano una carta per ciascuna recuperata. Contro i non morti può scartare fino a 3 carte in totale per combattimento e ottenere +3 per ciascuna.",
+      "stats": {},
+      "abilities": [
+        {
+          "type": "RESURRECT_DISCARDED_CARDS",
+          "trigger": "BEFORE_FACE_UP_DRAW",
+          "source": "TOP_OF_MATCHING_DISCARD_PILE",
+          "maxReplacements": "FACE_UP_DRAW_COUNT",
+          "chooseReplacementCountUpfront": true,
+          "handCardsDiscardedPerReplacement": 1
+        },
+        {
+          "type": "TURN_UNDEAD",
+          "usableDuring": ["COMBAT"],
+          "requiresCombatParticipation": true,
+          "requiredMonsterType": "UNDEAD",
+          "maxCardsPerCombat": 3,
+          "bonusPerCard": 3
+        }
+      ]
+    }
+  ]
+}

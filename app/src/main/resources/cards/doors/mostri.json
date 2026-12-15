@@ -1,0 +1,921 @@
+{
+  "monsters": [
+    {
+      "id": "goblin_zoppo",
+      "name": "Goblin zoppo",
+      "type": "",
+      "description": "+1 alla fuga.\nBrutte cose: Ti\npesta forte con la\nstampella: perdi\n1 livello.",
+      "image": "/images/monsters/goblin.png",
+      "level": 1,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "escapeBonus": 1
+      },
+      "badThings": [
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -1
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "saranno_ghoulosi",
+      "name": "Saranno ghoulosi",
+      "type": "",
+      "description": "Nessun oggetto può aiutarti contro di\nloro: devi combatterli soltanto col tuo\nLivello base.\nBrutte Cose: Il tuo Livello diventa\nuguale a quello del giocatore col Livello\nminore.",
+      "image": "/images/monsters/template.png",
+      "level": 8,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "ignoresEquipmentBonuses": true
+      },
+      "badThings": [
+        {
+          "type": "SET_LEVEL",
+          "valueFrom": "game.lowestPlayerLevel"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "teschio_di_peluche",
+      "name": "Teschio di peluche",
+      "type": "UNDEAD",
+      "description": "Il tuo tenero amico non morto! +2 contro le femmine.\n Brutte Cose: Se sei maschio, diventa femmina; -5 nel tuo prossimo combattimento. Se sei femmina, scarta una carta.",
+      "image": "/images/monsters/skull.png",
+      "level": 1,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "gender",
+            "operator": "EQUALS",
+            "value": "femmina",
+            "monsterBonus": 2
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "CONDITIONAL",
+          "condition": {
+            "attribute": "target.gender",
+            "operator": "EQUALS",
+            "value": "maschio"
+          },
+          "onTrue": {
+            "type": "SEQUENCE",
+            "effects": [
+              {
+                "type": "CHANGE_GENDER",
+                "duration": "PERMANENT"
+              },
+              {
+                "type": "COMBAT_BONUS",
+                "amount": -5,
+                "duration": "NEXT_COMBAT"
+              }
+            ]
+          },
+          "onFalse": {
+            "type": "DISCARD_CARD",
+            "amount": 1,
+            "source": "TARGET_HAND",
+            "selection": "TARGET_CHOICE",
+            "destination": "SOURCE_DECK_DISCARD_PILE"
+          }
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "la_tipa_topa",
+      "name": "La tipa topa",
+      "type": "",
+      "description": "Creatura demoniaca: +3 contro i chierici.\nBrutte Cose: Ti martella fino allo\nsfinimento, chiedendoti\nse quel vestito\nnuovo le dona:\nperdi 1 livello.",
+      "image": "/images/monsters/template.png",
+      "level": 1,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "playerClass",
+            "operator": "EQUALS",
+            "value": "chierico",
+            "monsterBonus": 3
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -1
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "ammazzone",
+      "name": "Ammazzone",
+      "type": "",
+      "description": "Non attacca le femmine, alle quali\ndarà invece 1 tesoro.\nBrutte Cose: Una donna ti ha preso a\ncalci nel deretano: hai perso tutta la tua\nvirilità da macho munchkin. Perdi tutte\nle tue Classi; se non hai alcuna Classe\nperdi 3 Livelli.",
+      "image": "/images/monsters/template.png",
+      "level": 8,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "CONDITIONAL",
+          "condition": {
+            "attribute": "target.classCount",
+            "operator": "EQUALS",
+            "value": 0
+          },
+          "onTrue": {
+            "type": "MODIFY_LEVEL",
+            "amount": -3
+          },
+          "onFalse": {
+            "type": "DISCARD_CLASSES",
+            "source": "TARGET_CLASSES_IN_PLAY",
+            "selection": "ALL",
+            "destination": "DOOR_DISCARD_PILE"
+          }
+        }
+      ],
+      "amount": 1,
+      "specialActions": [
+        {
+          "type": "AVOID_COMBAT",
+          "restrictions": [
+            {
+              "attribute": "gender",
+              "operator": "EQUALS",
+              "value": "femmina"
+            }
+          ],
+          "rewards": {
+            "treasures": 1,
+            "levels": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "minotarro",
+      "name": "Minotarro",
+      "type": "",
+      "description": "Non insegue nessuno di livello 4 o\ninferiore.\nBrutte Cose: Vieni fustigato a morte.",
+      "image": "/images/monsters/template.png",
+      "level": 18,
+      "rewards": {
+        "treasures": 5,
+        "levels": 2,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "minimumPursuedLevel": 5
+      },
+      "badThings": [
+        {
+          "type": "DIE"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "rane_volanti",
+      "name": "Rane volanti",
+      "type": "",
+      "description": "-1 alla fuga.\nBrutte Cose: Mordono! Perdi 2 Livelli.",
+      "image": "/images/monsters/template.png",
+      "level": 2,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "escapeBonus": -1
+      },
+      "badThings": [
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -2
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "uovo",
+      "name": "Uovo",
+      "type": "",
+      "description": "Sembra così innocuo. Come fai a sopportare l'idea di fracassarlo? +4 contro i Chierici.\nBrutte Cose: Ti è andata male. Perdi un livello.",
+      "image": "",
+      "level": 1,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "playerClass",
+            "operator": "EQUALS",
+            "value": "chierico",
+            "monsterBonus": 4
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -1
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "cavallo_zombi",
+      "name": "Cavallo Zombi",
+      "type": "UNDEAD",
+      "description": "+5 contro i Nani.\nBrutte Cose: Calcia, morde e puzza di brutto: perdi 2 livelli.",
+      "image": "",
+      "level": 4,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "nano",
+            "monsterBonus": 5
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -2
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "lebbrocauno",
+      "name": "Lebbrocauno",
+      "type": "",
+      "description": "E' disgustoso! +5 contro gli Elfi.\nBrutte Cose: Ti prende 2 oggetti, uno scelto dal giocatore alla tua destra e l'altro da quello alla tua sinistra",
+      "image": "",
+      "level": 4,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "elfo",
+            "monsterBonus": 5
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "DISCARD_ITEM",
+          "amount": 1,
+          "source": "TARGET_ITEMS_IN_PLAY",
+          "selection": "PLAYER_CHOICE",
+          "selector": "PLAYER_TO_TARGET_RIGHT",
+          "destination": "TREASURE_DISCARD_PILE",
+          "ifNoValidItems": "NO_EFFECT"
+        },
+        {
+          "type": "DISCARD_ITEM",
+          "amount": 1,
+          "source": "TARGET_ITEMS_IN_PLAY",
+          "selection": "PLAYER_CHOICE",
+          "selector": "PLAYER_TO_TARGET_LEFT",
+          "destination": "TREASURE_DISCARD_PILE",
+          "ifNoValidItems": "NO_EFFECT"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "sputachu",
+      "name": "Sputachi",
+      "type": "",
+      "description": "Ottieni un Livello extra se riesci a sconfiggerlo senza utilizzare bonus o aiuti.\nBrutte Cose: Attacco rigurgitante a distanza! Scarta la tua intera mano",
+      "image": "",
+      "level": 6,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {
+          "condition": {
+            "attribute": "combat.isPlayerUnassistedAndWithoutBonuses",
+            "operator": "EQUALS",
+            "value": true
+          },
+          "additionalLevels": 1
+        }
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "DISCARD_CARDS",
+          "source": "TARGET_HAND",
+          "selection": "ALL",
+          "destination": "SOURCE_DECK_DISCARD_PILE"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "fanga_puzzolente",
+      "name": "Fanga Puzzolente",
+      "type": "",
+      "description": "Bleah, checchifo! +4 contro gli Elfi.\nBrutte Cose: Scarta la Calzatura che stai indossando. Perdi 1 Livello se non hai Calzature.",
+      "image": "",
+      "level": 1,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "elfo",
+            "monsterBonus": 4
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "CONDITIONAL",
+          "condition": {
+            "attribute": "target.equipment.slot",
+            "operator": "CONTAINS",
+            "value": "FOOTGEAR"
+          },
+          "onTrue": {
+            "type": "DISCARD_ITEM",
+            "amount": 1,
+            "source": "TARGET_EQUIPPED_ITEMS",
+            "selection": "TARGET_CHOICE",
+            "itemFilter": [
+              {
+                "attribute": "slot",
+                "operator": "EQUALS",
+                "value": "FOOTGEAR"
+              }
+            ],
+            "destination": "TREASURE_DISCARD_PILE",
+            "ifNoValidItems": "NO_EFFECT"
+          },
+          "onFalse": {
+            "type": "MODIFY_LEVEL",
+            "amount": -1
+          }
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "sturafaccia",
+      "name": "Sturafaccia",
+      "type": "",
+      "description": "Fa schifosissimo! +6 contro gli Elfi.\nBrutte Cose: Quando ti succhia via la faccia, il tuo Copricapo la segue: scarta il Copricapo equipaggiato e perdi 1 livello.",
+      "image": "",
+      "level": 8,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "elfo",
+            "monsterBonus": 6
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "DISCARD_ITEM",
+          "amount": 1,
+          "source": "TARGET_EQUIPPED_ITEMS",
+          "selection": "TARGET_CHOICE",
+          "itemFilter": [
+            {
+              "attribute": "slot",
+              "operator": "EQUALS",
+              "value": "HEADGEAR"
+            }
+          ],
+          "destination": "TREASURE_DISCARD_PILE",
+          "ifNoValidItems": "NO_EFFECT"
+        },
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -1
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "pianta_invasata",
+      "name": "Pianta Invasata",
+      "type": "",
+      "description": "Gli Elfi pescano un Tesoro extra dopo averla sconfitta.\nBrutte Cose: Nessuna. La Fuga è automatica.",
+      "image": "",
+      "level": 1,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {
+          "condition": {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "elfo"
+          },
+          "additionalTreasures": 1
+        }
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "automaticEscape": true
+      },
+      "badThings": [],
+      "amount": 1
+    },
+    {
+      "id": "padigliocchio",
+      "name": "Padigliocchio",
+      "type": "",
+      "description": "Nessuno ti può aiutare: devi fronteggiare il Padigliocchio da solo.\nBrutte COse: Perdi 3 livelli.",
+      "image": "",
+      "level": 8,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "allowsHelp": false
+      },
+      "badThings": [
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -3
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "ottaedro_gelatinoso",
+      "name": "Ottaedro Gelatinoso",
+      "type": "",
+      "description": "+1 alla Fuga.\nBrutte Cose: Se non riesci a fuggire perdi tutti i tuoi oggetti Grandi",
+      "image": "",
+      "level": 2,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "escapeBonus": 1
+      },
+      "badThings": [
+        {
+          "type": "DISCARD_ITEMS",
+          "source": "TARGET_ITEMS_IN_PLAY",
+          "selection": "ALL",
+          "itemFilter": [
+            {
+              "attribute": "size",
+              "operator": "EQUALS",
+              "value": "BIG"
+            }
+          ],
+          "destination": "TREASURE_DISCARD_PILE",
+          "ifNoValidItems": "NO_EFFECT"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "agente_delle_assicurazioni",
+      "name": "Agente Delle Assicurazioni",
+      "type": "",
+      "description": "Il tuo Livello non conta: devi combatterlo usando soltanto i tuoi bonus!\nBrutte Cose: Ti fai un'assicurazione: perdi Oggetti per un valore di 1000 Pezzi d'Oro. Se non ne possiedi abbastanza, perdi tutto quello che hai.",
+      "image": "",
+      "level": 14,
+      "rewards": {
+        "treasures": 4,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "ignoresPlayerLevel": true
+      },
+      "badThings": [
+        {
+          "type": "PAY_TAX_WITH_ITEMS",
+          "source": "TARGET_ITEMS_IN_PLAY",
+          "requiredValue": 1000,
+          "allowOverpayment": true,
+          "selection": "TARGET_CHOICE",
+          "destination": "TREASURE_DISCARD_PILE",
+          "onInsufficientValue": {
+            "type": "DISCARD_ITEMS",
+            "source": "TARGET_ITEMS_IN_PLAY",
+            "selection": "ALL",
+            "destination": "TREASURE_DISCARD_PILE"
+          }
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "pulci",
+      "name": "Pulci",
+      "type": "",
+      "description": "Non si può fuggire!\nBrutte Cose: Scarta l'Armatura e tutti gli Oggetti indossati soto la cintura.",
+      "image": "",
+      "level": 1,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "canEscape": false
+      },
+      "badThings": [
+        {
+          "type": "DISCARD_ITEM",
+          "amount": 1,
+          "source": "TARGET_EQUIPPED_ITEMS",
+          "selection": "TARGET_CHOICE",
+          "itemFilter": [
+            {
+              "attribute": "slot",
+              "operator": "EQUALS",
+              "value": "ARMOR"
+            }
+          ],
+          "destination": "TREASURE_DISCARD_PILE",
+          "ifNoValidItems": "NO_EFFECT"
+        },
+        {
+          "type": "DISCARD_ITEMS",
+          "source": "TARGET_EQUIPPED_ITEMS",
+          "selection": "ALL",
+          "itemFilter": [
+            {
+              "attribute": "extra.wornBelowWaist",
+              "operator": "EQUALS",
+              "value": true
+            }
+          ],
+          "destination": "TREASURE_DISCARD_PILE",
+          "ifNoValidItems": "NO_EFFECT"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "ippogrifo",
+      "name": "Ippogrifo",
+      "type": "",
+      "description": "Non insegue nessuno di livello 3 o inferiore.\nBrutte Cose: Vieni sgranocchiato e calpestato e perdi le tue cose mentre fuggi: iniziando dal giocatore alla tua destra, ogni giocatore può prendere un tesoro tra quelli che hai sul tavolo oppure (senza guardare) dalla tua mano.",
+      "image": "",
+      "level": 16,
+      "rewards": {
+        "treasures": 4,
+        "levels": 2,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "minimumPursuedLevel": 4
+      },
+      "badThings": [
+        {
+          "type": "FOR_EACH_PLAYER",
+          "targets": "ALL_EXCEPT_TARGET",
+          "order": "STARTING_AT_TARGET_RIGHT",
+          "effect": {
+            "type": "TRANSFER_CARD",
+            "amount": 1,
+            "source": "TARGET_TREASURES_IN_PLAY_OR_HAND",
+            "selection": "CURRENT_PLAYER_CHOICE",
+            "handSelection": "BLIND_DRAW",
+            "destination": "CURRENT_PLAYER_HAND",
+            "ifNoValidCards": "NO_EFFECT"
+          }
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "sveglia",
+      "name": "Sveglia",
+      "type": "",
+      "description": "Che brutto rumore! Ancora più brutto di quello degli orchi! +3 contro gli orchi.\nBrutte Cose: Ti svegli. Era solo un sogno! Scarta l'intera mano.",
+      "image": "",
+      "level": 2,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "orco",
+            "monsterBonus": 3
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "DISCARD_CARDS",
+          "source": "TARGET_HAND",
+          "selection": "ALL",
+          "destination": "SOURCE_DECK_DISCARD_PILE"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "grosso_pollo_imbestialito",
+      "name": "Grosso Pollo Imbestialito",
+      "type": "",
+      "description": "Il pollo arrosto è delizioso: guadagni 1 Livello extra se lo uccidi col fuoco.\nBrutte Cose: Beccate veramente dolorose: perdi 1 livello.",
+      "image": "",
+      "level": 2,
+      "rewards": {
+        "treasures": 1,
+        "levels": 1,
+        "extra": {
+          "condition": {
+            "attribute": "combat.usedFire",
+            "operator": "EQUALS",
+            "value": true
+          },
+          "additionalLevels": 1
+        }
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "MODIFY_LEVEL",
+          "amount": -1
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "lumache_della_velocita",
+      "name": "Lumache della Velocità",
+      "type": "",
+      "description": "-2 alla fuga.\nBrutte Cose: Ti rubano i Tesori. Tira un dado e scarta quel numero di Oggetti o di carte dalla tua mano, a tua scelta.",
+      "image": "",
+      "level": 4,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [],
+        "weakness": [],
+        "escapeBonus": -2
+      },
+      "badThings": [
+        {
+          "type": "ROLL_DIE",
+          "sides": 6,
+          "effect": {
+            "type": "DISCARD_CARDS",
+            "amountFrom": "roll.result",
+            "source": "TARGET_ITEMS_IN_PLAY_OR_HAND",
+            "selection": "TARGET_CHOICE",
+            "destination": "SOURCE_DECK_DISCARD_PILE"
+          }
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "cane_vuoto",
+      "name": "Cane Vuoto",
+      "type": "",
+      "description": "Bau. Duhhhh. +2 contro Gnomi e Halfling, che sembrano dei copricamini.\nBrutte Cose: Ti segue passo dopo passo. Perdi le calzature.",
+      "image": "",
+      "level": 5,
+      "rewards": {
+        "treasures": 2,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "gnomo",
+            "monsterBonus": 2
+          },
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "mezzuomo",
+            "monsterBonus": 2
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "DISCARD_ITEM",
+          "amount": 1,
+          "source": "TARGET_EQUIPPED_ITEMS",
+          "selection": "TARGET_CHOICE",
+          "itemFilter": [
+            {
+              "attribute": "slot",
+              "operator": "EQUALS",
+              "value": "FOOTGEAR"
+            }
+          ],
+          "destination": "TREASURE_DISCARD_PILE",
+          "ifNoValidItems": "NO_EFFECT"
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "3872_orchi",
+      "name": "3872 Orchi",
+      "type": "",
+      "description": "+6 contro i Nani, a causa di antichi dissapori.\nBrutte Cose: tira un dado: se viene 1 o 2 ti calpestano a morte, altrimenti perdi il numero di Livelli che mostra il dado.",
+      "image": "",
+      "level": 10,
+      "rewards": {
+        "treasures": 3,
+        "levels": 1,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "race",
+            "operator": "EQUALS",
+            "value": "nano",
+            "monsterBonus": 6
+          }
+        ],
+        "weakness": []
+      },
+      "badThings": [
+        {
+          "type": "ROLL_DIE",
+          "sides": 6,
+          "outcomes": [
+            {
+              "min": 1,
+              "max": 2,
+              "effects": [
+                {
+                  "type": "DIE"
+                }
+              ]
+            },
+            {
+              "min": 3,
+              "max": 6,
+              "effects": [
+                {
+                  "type": "MODIFY_LEVEL",
+                  "amountFrom": "roll.result",
+                  "multiplier": -1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "amount": 1
+    },
+    {
+      "id": "il_malocchio",
+      "name": "Il Malocchio",
+      "type": "",
+      "description": "Vede tutto! +4 contro i Ladri. Non inseguirà nessuno di livello 3 o inferiore.\nRivela a tutti quali carte hai in mano. Mostra agli altri giocatori la tua mano. No, le tue CARTE, non quella cosa che hai all'estremità del braccio.",
+      "image": "",
+      "level": 16,
+      "rewards": {
+        "treasures": 4,
+        "levels": 2,
+        "extra": {}
+      },
+      "abilities": {
+        "hate": [
+          {
+            "attribute": "playerClass",
+            "operator": "EQUALS",
+            "value": "ladro",
+            "monsterBonus": 4
+          }
+        ],
+        "weakness": [],
+        "minimumPursuedLevel": 4
+      },
+      "badThings": [
+        {
+          "type": "REVEAL_HAND",
+          "source": "TARGET_HAND",
+          "visibility": "PUBLIC"
+        }
+      ],
+      "amount": 1
+    }
+  ]
+}

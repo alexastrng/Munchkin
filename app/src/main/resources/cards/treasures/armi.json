@@ -1,0 +1,802 @@
+[
+  {
+    "id": "scala_a_pioli",
+    "name": "Scala a Pioli",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dagli halfling.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "GRANDE",
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "race",
+        "operator": "IN",
+        "value": [
+          "halfling"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "monezzburger",
+    "name": "monezzburger",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dagli halfling.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "race",
+        "operator": "IN",
+        "value": [
+          "halfling"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "spada_karaoke",
+    "name": "Spada Karaoke",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato. Non utilizzabile dai ladri.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 2,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "NOT_IN",
+        "value": [
+          "ladro"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "ginocchiere_a_punta",
+    "name": "Ginocchiere a Punta",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 200,
+    "size": "PICCOLO",
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 1,
+    "restrictions": [],
+    "extra": {
+      "wornBelowWaist": true
+    }
+  },
+  {
+    "id": "titolo_davvero_impressionante",
+    "name": "Titolo Davvero impressionante",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 0,
+    "size": "PICCOLO",
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 3,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "calzamaglia_della_forza_dei_giganti",
+    "name": "Calzamaglia della forza dei giganti",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Non utilizzabile dai guerrieri.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "NOT_IN",
+        "value": [
+          "guerriero"
+        ]
+      }
+    ],
+    "extra": {
+      "wornBelowWaist": true
+    }
+  },
+  {
+    "id": "cappa_dell_oscurantismo",
+    "name": "Cappa dell'oscurantismo",
+    "description": "Conferisce +4 in combattimento mentre è equipaggiato. Utilizzabile solo dai ladri.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 4,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "IN",
+        "value": [
+          "ladro"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "armatura_extra_piccola",
+    "name": "Armatura Extra small",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dai nani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "ARMATURA",
+    "handsRequired": 0,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "race",
+        "operator": "IN",
+        "value": [
+          "nano"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "armatura_economica",
+    "name": "Armatura economica",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 100,
+    "size": "PICCOLO",
+    "slot": "ARMATURA",
+    "handsRequired": 0,
+    "combatBonus": 1,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "armatura_di_mithril",
+    "name": "Armatura di mithril",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Non utilizzabile dai maghi.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "GRANDE",
+    "slot": "ARMATURA",
+    "handsRequired": 0,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "NOT_IN",
+        "value": [
+          "mago"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "armatura_di_patate_borchiata",
+    "name": "Armatura di patate borchiata",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "ARMATURA",
+    "handsRequired": 0,
+    "combatBonus": 2,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "armatura_di_cuoio",
+    "name": "Armatura di cuoio",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 200,
+    "size": "PICCOLO",
+    "slot": "ARMATURA",
+    "handsRequired": 0,
+    "combatBonus": 1,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "armatura_di_melma",
+    "name": "Armatura di melma",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 200,
+    "size": "PICCOLO",
+    "slot": "ARMATURA",
+    "handsRequired": 0,
+    "combatBonus": 1,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "armatura_flambe",
+    "name": "Armatura flambé",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato. Infiammabile.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "INFIAMMABILE"
+    ],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "ARMATURA",
+    "handsRequired": 0,
+    "combatBonus": 2,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "cappello_a_punta_del_potere",
+    "name": "Cappello a punta del potere",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dai maghi.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "COPRICAPO",
+    "handsRequired": 0,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "IN",
+        "value": [
+          "mago"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "elmo_del_coraggio",
+    "name": "Elmo del coraggio",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 200,
+    "size": "PICCOLO",
+    "slot": "COPRICAPO",
+    "handsRequired": 0,
+    "combatBonus": 1,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "bandana_della_tozzeria",
+    "name": "Bandana della tozzeria",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato. Utilizzabile solo dagli umani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "COPRICAPO",
+    "handsRequired": 0,
+    "combatBonus": 1,
+    "restrictions": [
+      {
+        "attribute": "race",
+        "operator": "IN",
+        "value": [
+          "umano"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "elmo_alla_moda",
+    "name": "Elmo alla moda",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato. Prevede un bonus condizionale per gli elfi.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "COPRICAPO",
+    "handsRequired": 0,
+    "combatBonus": 1,
+    "restrictions": [],
+    "extra": {
+      "attribute": "race",
+      "operator": "IN",
+      "value": [
+        "elfo"
+      ],
+      "bonus": 3
+    }
+  },
+  {
+    "id": "elmo_del_terrore",
+    "name": "Elmo del terrore",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "COPRICAPO",
+    "handsRequired": 0,
+    "combatBonus": 2,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "scudo_dell_ubiquita",
+    "name": "Scudo dell'ubiquità",
+    "description": "Conferisce +4 in combattimento mentre è equipaggiato. Utilizzabile solo dai guerrieri.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "GRANDE",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 4,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "IN",
+        "value": [
+          "guerriero"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "spada_della_bastarda",
+    "name": "Spada della bastarda",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo da personaggi di genere femminile.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "gender",
+        "operator": "EQUALS",
+        "value": "femmina"
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "grattugia_della_pace",
+    "name": "Grattugia della pace",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dai chierici.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "IN",
+        "value": [
+          "chierico"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "fioretto_dell_antisportivita",
+    "name": "Fioretto dell'antisportività",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dagli elfi.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "race",
+        "operator": "IN",
+        "value": [
+          "elfo"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "scudino_della_spadaccia",
+    "name": "Scudino della spadaccia",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 2,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "asse_educativa",
+    "name": "Asse educativa",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 500,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 2,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "daga_del_voltagabbana",
+    "name": "Daga del voltagabbana",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dai ladri.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "IN",
+        "value": [
+          "ladro"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "bastone_del_napalm",
+    "name": "Bastone del napalm",
+    "description": "Conferisce +5 in combattimento mentre è equipaggiato. Utilizzabile solo dai maghi. Infiammabile.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "INFIAMMABILE"
+    ],
+    "value": 800,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 5,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "IN",
+        "value": [
+          "mago"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "ammazza_che_mazza",
+    "name": "Ammazza che mazza!",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo dai chierici.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "playerClass",
+        "operator": "IN",
+        "value": [
+          "chierico"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "asta_incandescente",
+    "name": "Asta incandescente",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Infiammabile.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "INFIAMMABILE"
+    ],
+    "value": 700,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "bastone_da_passeggio",
+    "name": "Bastone da passeggio",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Utilizzabile solo da personaggi di genere maschile.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [
+      {
+        "attribute": "gender",
+        "operator": "EQUALS",
+        "value": "maschio"
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "spada_dello_sporco_bastardo",
+    "name": "Spada dello sporco bastardo",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 2,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "martello_sfonda_rotule",
+    "name": "Martello sfonda rotule",
+    "description": "Conferisce +4 in combattimento mentre è equipaggiato. Utilizzabile solo dai nani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 4,
+    "restrictions": [
+      {
+        "attribute": "race",
+        "operator": "IN",
+        "value": [
+          "nano"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "mazza_chimica",
+    "name": "Mazza chimica",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 500,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 1,
+    "combatBonus": 3,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "alabarda_svizzera",
+    "name": "Alabarda svizzera",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Richiede due mani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "GRANDE",
+    "slot": "MANO",
+    "handsRequired": 2,
+    "combatBonus": 3,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "arco_coi_nastrini",
+    "name": "Arco coi nastrini",
+    "description": "Conferisce +4 in combattimento mentre è equipaggiato. Utilizzabile solo dagli elfi. Richiede due mani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 800,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 2,
+    "combatBonus": 4,
+    "restrictions": [
+      {
+        "attribute": "race",
+        "operator": "IN",
+        "value": [
+          "elfo"
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "id": "quattro_metri_di_asta",
+    "name": "Quattro metri di asta",
+    "description": "Conferisce +1 in combattimento mentre è equipaggiato. Richiede due mani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 200,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 2,
+    "combatBonus": 1,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "cross_bow",
+    "name": "Cross bow",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Richiede due mani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 500,
+    "size": "GRANDE",
+    "slot": "MANO",
+    "handsRequired": 2,
+    "combatBonus": 3,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "falce_doppia",
+    "name": "Falce doppia",
+    "description": "Conferisce +4 in combattimento mentre è equipaggiato. Richiede due mani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "PICCOLO",
+    "slot": "MANO",
+    "handsRequired": 2,
+    "combatBonus": 4,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "motosega_dello_squartamento_granguinolesco",
+    "name": "Motosega dello squartamento granguinolesco",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Richiede due mani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 600,
+    "size": "GRANDE",
+    "slot": "MANO",
+    "handsRequired": 2,
+    "combatBonus": 3,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "massone",
+    "name": "Massone",
+    "description": "Conferisce +3 in combattimento mentre è equipaggiato. Richiede due mani.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 0,
+    "size": "GRANDE",
+    "slot": "MANO",
+    "handsRequired": 2,
+    "combatBonus": 3,
+    "restrictions": [],
+    "extra": {}
+  },
+  {
+    "id": "stivali_del_calinculo",
+    "name": "Stivali del calinculo",
+    "description": "Conferisce +2 in combattimento mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "CALZATURA",
+    "handsRequired": 0,
+    "combatBonus": 2,
+    "restrictions": [],
+    "extra": {
+      "wornBelowWaist": true
+    }
+  },
+  {
+    "id": "stivali_della_velocita",
+    "name": "Stivali della velocità",
+    "description": "Conferisce +2 ai tiri di fuga mentre è equipaggiato.",
+    "amount": 1,
+    "image": "",
+    "tags": [],
+    "value": 400,
+    "size": "PICCOLO",
+    "slot": "CALZATURA",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "escapeBonus": 2,
+      "wornBelowWaist": true
+    }
+  }
+]

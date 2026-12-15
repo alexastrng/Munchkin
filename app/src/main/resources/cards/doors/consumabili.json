@@ -1,0 +1,862 @@
+[
+  {
+    "id": "maledizione_perdi_classe",
+    "name": "Maledizione! Perdi la tua classe!",
+    "image": "",
+    "amount": 1,
+    "description": "scarta la tua classe, se ne hai\n una; se hai 2 Classi in gioco ne perdi una a tua scelta. Se non hai classi perdi 1 livello",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_CLASS",
+        "amount": 1,
+        "source": "TARGET_CLASSES_IN_PLAY",
+        "selection": "TARGET_CHOICE",
+        "destination": "DOOR_DISCARD_PILE"
+      },
+      "overrides": [
+        {
+          "condition": {
+            "attribute": "target.classCount",
+            "operator": "EQUALS",
+            "value": 0
+          },
+          "effect": {
+            "type": "MODIFY_LEVEL",
+            "amount": -1
+          }
+        }
+      ],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_cambi_sesso",
+    "name": "Maledizione! Cambi sesso",
+    "image": "",
+    "amount": 1,
+    "description": "Cambi sesso, -5 al tuo prossimo combattimento a causa della distrazione dopodichè non ci sono penalità permanenti. Il cambiamento è comunque permanente",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "SEQUENCE",
+        "effects": [
+          {
+            "type": "CHANGE_GENDER",
+            "duration": "PERMANENT"
+          },
+          {
+            "type": "COMBAT_BONUS",
+            "amount": -5,
+            "duration": "NEXT_COMBAT"
+          }
+        ]
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_un_oggetto_grande",
+    "name": "Maledizione! Perdi un oggetto grande",
+    "image": "",
+    "amount": 1,
+    "description": "scegli un oggetto Grande da scartare",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_ITEM",
+        "amount": 1,
+        "source": "TARGET_ITEMS_IN_PLAY",
+        "selection": "TARGET_CHOICE",
+        "itemFilter": [
+          {
+            "attribute": "size",
+            "operator": "EQUALS",
+            "value": "BIG"
+          }
+        ],
+        "destination": "TREASURE_DISCARD_PILE",
+        "ifNoValidItems": "NO_EFFECT"
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_la_tua_armatura",
+    "name": "Maledizione! Perdi la tua armatura",
+    "image": "",
+    "amount": 1,
+    "description": "Perdi la tua armatura",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_ITEM",
+        "amount": 1,
+        "source": "TARGET_EQUIPPED_ITEMS",
+        "selection": "TARGET_CHOICE",
+        "itemFilter": [
+          {
+            "attribute": "slot",
+            "operator": "EQUALS",
+            "value": "ARMOR"
+          }
+        ],
+        "destination": "TREASURE_DISCARD_PILE",
+        "ifNoValidItems": "NO_EFFECT"
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_specchio_maligno",
+    "name": "Maledizione! Specchio maligno",
+    "image": "",
+    "amount": 1,
+    "description": "Sei stato maledetto! Durante il prossimo combattimento non ricevi bonus dai tuoi oggetti, ad eccezione dell'Armatura. Un anello del desiderio utilizzato prima del combattimento rimuoverà la maledizione",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "BLOCK_ITEM_BONUSES",
+        "source": "TARGET_EQUIPPED_ITEMS",
+        "components": [
+          "COMBAT_BONUS"
+        ],
+        "itemFilter": [
+          {
+            "attribute": "slot",
+            "operator": "NOT_IN",
+            "value": [
+              "ARMOR"
+            ]
+          }
+        ],
+        "duration": "NEXT_COMBAT",
+        "removableBy": [
+          "anello_del_desiderio"
+        ],
+        "removalConditions": [
+          {
+            "attribute": "effect.affectedCombatStarted",
+            "operator": "EQUALS",
+            "value": false
+          }
+        ]
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_la_tua_calzatura",
+    "name": "Maledizione! Perdi la tua calzatura",
+    "image": "",
+    "amount": 1,
+    "description": "Perdi la tua calzatura",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_ITEM",
+        "amount": 1,
+        "source": "TARGET_EQUIPPED_ITEMS",
+        "selection": "TARGET_CHOICE",
+        "itemFilter": [
+          {
+            "attribute": "slot",
+            "operator": "EQUALS",
+            "value": "FOOTGEAR"
+          }
+        ],
+        "destination": "TREASURE_DISCARD_PILE",
+        "ifNoValidItems": "NO_EFFECT"
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_veramente_sgradevole",
+    "name": "Maledizione veramente sgradevole",
+    "image": "",
+    "amount": 1,
+    "description": "Perdi l'oggetto che ti conferisce il bonus maggiore",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_ITEM",
+        "amount": 1,
+        "source": "TARGET_EQUIPPED_ITEMS",
+        "selection": "HIGHEST_BONUS",
+        "selectionAttribute": "effectiveCombatBonus",
+        "tieBreak": "TARGET_CHOICE",
+        "destination": "TREASURE_DISCARD_PILE",
+        "ifNoValidItems": "NO_EFFECT"
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_due_carte",
+    "name": "Maledizione! Perdi due carte",
+    "image": "",
+    "amount": 1,
+    "description": "Il giocatore alla sinistra pesca per primo una carta dalla mano della vittima e la tiene, poi il giocatore alla destra fa lo stesso",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "SEQUENCE",
+        "effects": [
+          {
+            "type": "TRANSFER_CARD",
+            "amount": 1,
+            "source": "TARGET_HAND",
+            "selection": "BLIND_DRAW",
+            "selector": "RECIPIENT",
+            "recipient": "PLAYER_TO_TARGET_LEFT",
+            "destination": "RECIPIENT_HAND",
+            "ifNoValidCards": "NO_EFFECT"
+          },
+          {
+            "type": "TRANSFER_CARD",
+            "amount": 1,
+            "source": "TARGET_HAND",
+            "selection": "BLIND_DRAW",
+            "selector": "RECIPIENT",
+            "recipient": "PLAYER_TO_TARGET_RIGHT",
+            "destination": "RECIPIENT_HAND",
+            "ifNoValidCards": "NO_EFFECT"
+          }
+        ]
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_un_oggetto_piccolo",
+    "name": "Maledizione! Perdi un oggetto piccolo",
+    "image": "",
+    "amount": 1,
+    "description": "Scegli un Oggetto piccolo da scartare: tutti gli Oggetti che non sono descritti come Grande sono considerati piccoli",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_ITEM",
+        "amount": 1,
+        "source": "TARGET_ITEMS_IN_PLAY",
+        "selection": "TARGET_CHOICE",
+        "itemFilter": [
+          {
+            "attribute": "size",
+            "operator": "NOT_IN",
+            "value": [
+              "BIG"
+            ],
+            "defaultValue": "SMALL"
+          }
+        ],
+        "destination": "TREASURE_DISCARD_PILE",
+        "ifNoValidItems": "NO_EFFECT"
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_il_tuo_copricapo",
+    "name": "Maledizione! Perdi il tuo copricapo",
+    "image": "",
+    "amount": 1,
+    "description": "Perdi il tuo copricapo",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_ITEM",
+        "amount": 1,
+        "source": "TARGET_EQUIPPED_ITEMS",
+        "selection": "TARGET_CHOICE",
+        "itemFilter": [
+          {
+            "attribute": "slot",
+            "operator": "EQUALS",
+            "value": "HEADGEAR"
+          }
+        ],
+        "destination": "TREASURE_DISCARD_PILE",
+        "ifNoValidItems": "NO_EFFECT"
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_la_tua_razza",
+    "name": "Maledizione! Perdi la tua razza",
+    "image": "",
+    "amount": 1,
+    "description": "scarta le carte Razza che hai in gioco e diventa Umano",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "SEQUENCE",
+        "effects": [
+          {
+            "type": "DISCARD_RACES",
+            "source": "TARGET_RACES_IN_PLAY",
+            "selection": "ALL",
+            "destination": "DOOR_DISCARD_PILE",
+            "ifNoValidCards": "NO_EFFECT"
+          },
+          {
+            "type": "SET_RACE",
+            "value": "umano"
+          }
+        ]
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_paperetta_del_destino",
+    "name": "Maledizione! Paperetta del destino",
+    "image": "",
+    "amount": 1,
+    "description": "Dovresti già sapere che non è molto furbo raccogliere una paperetta dentro un dungeon... perdi 2 livelli",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": -2
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_tasse_in_arrivo",
+    "name": "Maledizione! Tasse in arrivo",
+    "image": "",
+    "amount": 1,
+    "description": "Scarta un Oggetto a tua scelta: ogni altro giocatore deve scartare uno o più Oggetti fino ad arrivare a un valore pari o superiore a quello dell'Oggetto che hai scartato. Se non riescono a pagare l'intera tassa devono scartare tutti gli Oggetti posseduti e perdere 1 livello",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "SEQUENCE",
+        "effects": [
+          {
+            "type": "DISCARD_ITEM",
+            "amount": 1,
+            "source": "TARGET_ITEMS_IN_PLAY",
+            "selection": "TARGET_CHOICE",
+            "destination": "TREASURE_DISCARD_PILE",
+            "saveAs": "taxItem",
+            "ifNoValidItems": "END_EFFECT"
+          },
+          {
+            "type": "FOR_EACH_PLAYER",
+            "targets": "ALL_EXCEPT_TARGET",
+            "effect": {
+              "type": "PAY_TAX_WITH_ITEMS",
+              "source": "CURRENT_PLAYER_ITEMS_IN_PLAY",
+              "requiredValueFrom": "taxItem.value",
+              "minimumItems": 1,
+              "allowOverpayment": true,
+              "selection": "CURRENT_PLAYER_CHOICE",
+              "destination": "TREASURE_DISCARD_PILE",
+              "insufficientValueCheck": "TOTAL_OWNED_ITEM_VALUE",
+              "onInsufficientValue": {
+                "type": "SEQUENCE",
+                "effects": [
+                  {
+                    "type": "DISCARD_ITEMS",
+                    "source": "CURRENT_PLAYER_ITEMS_IN_PLAY",
+                    "selection": "ALL",
+                    "destination": "TREASURE_DISCARD_PILE",
+                    "ifNoValidItems": "NO_EFFECT"
+                  },
+                  {
+                    "type": "MODIFY_LEVEL",
+                    "amount": -1,
+                    "target": "CURRENT_PLAYER"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_cambi_razza",
+    "name": "Maledizione! Cambi razza",
+    "image": "",
+    "amount": 1,
+    "description": "se non hai nessuna Razza, questa maledizione non ha effetto, altrimenti esamina la pila degli scarti iniziando dall'ultima carta scartata: la prima carta Razza incontrata sostituisce la tua Razza/e corrente. Se arrivi alla fine della pila senza trovare una carta Razza, perdi semplicemente la tua razza/e corrente.",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "SEQUENCE",
+        "effects": [
+          {
+            "type": "FIND_CARD_IN_DISCARD_PILE",
+            "source": "DOOR_DISCARD_PILE",
+            "searchOrder": "MOST_RECENT_DISCARD_FIRST",
+            "selection": "FIRST_MATCH",
+            "cardFilter": [
+              {
+                "attribute": "cardType",
+                "operator": "EQUALS",
+                "value": "RACE"
+              }
+            ],
+            "saveAs": "replacementRace",
+            "ifNotFound": "CONTINUE"
+          },
+          {
+            "type": "DISCARD_RACES",
+            "source": "TARGET_RACES_IN_PLAY",
+            "selection": "ALL",
+            "destination": "DOOR_DISCARD_PILE"
+          },
+          {
+            "type": "SET_RACE_FROM_CARD",
+            "cardFrom": "replacementRace",
+            "source": "DOOR_DISCARD_PILE",
+            "destination": "TARGET_RACES_IN_PLAY",
+            "ifNoCard": {
+              "type": "SET_RACE",
+              "value": "umano"
+            }
+          }
+        ]
+      },
+      "overrides": [
+        {
+          "condition": {
+            "attribute": "target.raceCount",
+            "operator": "EQUALS",
+            "value": 0
+          },
+          "effect": {
+            "type": "NO_EFFECT"
+          }
+        }
+      ],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_hai_un_pollo_in_testa",
+    "name": "Maledizione! Hai un pollo in testa",
+    "image": "",
+    "amount": 1,
+    "description": "-1 a tutti i tiri di dado. Maledizioni e brutte cose che rimuovono il copricapo, si porteranno via anche il pollo",
+    "tags": [
+      "CURSE",
+      "PERSISTENT"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_DICE_ROLLS",
+        "amount": -1,
+        "scope": "ALL_TARGET_ROLLS",
+        "duration": "UNTIL_REMOVED",
+        "removableBy": [
+          "anello_del_desiderio"
+        ],
+        "removalTriggers": [
+          {
+            "event": "HEADGEAR_REMOVAL_EFFECT_RESOLVED",
+            "conditions": [
+              {
+                "attribute": "event.targetPlayerId",
+                "operator": "EQUALS",
+                "valueFrom": "target.id"
+              },
+              {
+                "attribute": "event.sourceType",
+                "operator": "IN",
+                "value": [
+                  "CURSE",
+                  "BAD_THINGS"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_carta_da_mosche_sul_pavimento",
+    "name": "Maledizione! Carta da mosche sul pavimento",
+    "image": "",
+    "amount": 1,
+    "description": "Questa maledizione ha effetto su tutto il party per tutto il resto del gioco, a meno che non venga neutralizzata da un anello del desiderio. Tutti hanno un -1 di penalità a tutti i tentativi di Fuga",
+    "tags": [
+      "CURSE",
+      "PERSISTENT"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "GAME"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_ESCAPE_ROLLS",
+        "amount": -1,
+        "scope": "ALL_PLAYERS",
+        "duration": "REST_OF_GAME",
+        "removableBy": [
+          "anello_del_desiderio"
+        ],
+        "removalScope": "ENTIRE_EFFECT"
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_cambi_classe",
+    "name": "Maledizione! Cambi classe",
+    "image": "",
+    "amount": 1,
+    "description": "se non hai nessuna Classe, questa maledizione non ha effetto, altrimenti esamina la pila degli scarti iniziando dall'ultima carta scartata: la prima carta Classe incontrata sostituisce la tua Classe/i corrente. Se arrivi alla fine della pila senza trovare una carta Classe, perdi semplicemente la tua Classe/i corrente.",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "SEQUENCE",
+        "effects": [
+          {
+            "type": "FIND_CARD_IN_DISCARD_PILE",
+            "source": "DOOR_DISCARD_PILE",
+            "searchOrder": "MOST_RECENT_DISCARD_FIRST",
+            "selection": "FIRST_MATCH",
+            "cardFilter": [
+              {
+                "attribute": "cardType",
+                "operator": "EQUALS",
+                "value": "CLASS"
+              }
+            ],
+            "saveAs": "replacementClass",
+            "ifNotFound": "CONTINUE"
+          },
+          {
+            "type": "DISCARD_CLASSES",
+            "source": "TARGET_CLASSES_IN_PLAY",
+            "selection": "ALL",
+            "destination": "DOOR_DISCARD_PILE"
+          },
+          {
+            "type": "SET_CLASS_FROM_CARD",
+            "cardFrom": "replacementClass",
+            "source": "DOOR_DISCARD_PILE",
+            "destination": "TARGET_CLASSES_IN_PLAY",
+            "ifNoCard": {
+              "type": "NO_EFFECT"
+            }
+          }
+        ]
+      },
+      "overrides": [
+        {
+          "condition": {
+            "attribute": "target.classCount",
+            "operator": "EQUALS",
+            "value": 0
+          },
+          "effect": {
+            "type": "NO_EFFECT"
+          }
+        }
+      ],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_tutto_e_relativo",
+    "name": "Maledizione! Tutto è relativo",
+    "image": "",
+    "amount": 1,
+    "description": "Tutti gli altri perdono un livello. Ops, questa non è veramente una maledizione su di te vero? Too bad",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "FOR_EACH_PLAYER",
+        "targets": "ALL_EXCEPT_TARGET",
+        "effect": {
+          "type": "MODIFY_LEVEL",
+          "amount": -1,
+          "target": "CURRENT_PLAYER"
+        }
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  },
+  {
+    "id": "maledizione_perdi_un_livello",
+    "name": "Maledizione! Perdi un livello",
+    "image": "",
+    "amount": 4,
+    "description": "Perdi un livello",
+    "tags": [
+      "CURSE"
+    ],
+    "value": 0,
+    "slot": "NONE",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": -1
+      },
+      "overrides": [],
+      "cancellableBy": [
+        "anello_del_desiderio"
+      ]
+    }
+  }
+]

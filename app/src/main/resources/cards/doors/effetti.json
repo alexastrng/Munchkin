@@ -1,0 +1,191 @@
+[
+  {
+    "id": "partner_mostro",
+    "name": "Compagno",
+    "description": "Compare un altro mostro, dello stesso Livello e con gli stessi Potenziamenti: se i mostri vengono sconfitti si pescano Tesori e si avanza di Livello per ognuno di loro",
+    "amount": 1,
+    "image": "",
+    "cardType": "SPECIAL",
+    "deckType": "DUNGEON",
+    "tags": [
+      "SPECIAL"
+    ],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "MONSTER"
+      ],
+      "usableDuring": [
+        "COMBAT"
+      ],
+      "overrides": [],
+      "defaultEffect": {
+        "type": "CLONE_MONSTER",
+        "copyEnhancements": true,
+        "rewardsPerMonster": true
+      }
+    }
+  },
+  {
+    "id": "intervento_divino",
+    "name": "Intervento Divino",
+    "description": "Devi giocare questa carta appena la peschi. \nTutti i Chierici avanzano immediatamente di 1 Livello. Questo può essere il livello vincente. \nSe questo porta alla conclusione della partita, il vincitore ha diritto di sbeffeggiare tutti gli altri.",
+    "amount": 1,
+    "image": "",
+    "cardType": "SPECIAL",
+    "deckType": "DUNGEON",
+    "tags": [
+      "SPECIAL"
+    ],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "PLAYER"
+      ],
+      "overrides": [],
+      "trigger": "ON_DRAW",
+      "selection": "ALL_VALID_TARGETS",
+      "targetFilter": [
+        {
+          "attribute": "target.playerClass",
+          "operator": "EQUALS",
+          "value": "chierico"
+        }
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1,
+        "allowWinningLevel": true
+      }
+    }
+  },
+  {
+    "id": "illusione",
+    "name": "Illusione",
+    "description": "Da usare in combattimento: scarta uno dei mostri presenti assieme ai Potenziamenti su di lui utilizzati, e rimpiazzarlo con un mostro dalla tua mano.",
+    "amount": 1,
+    "image": "",
+    "cardType": "SPECIAL",
+    "deckType": "DUNGEON",
+    "tags": [
+      "SPECIAL"
+    ],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "MONSTER"
+      ],
+      "usableDuring": [
+        "COMBAT"
+      ],
+      "overrides": [],
+      "defaultEffect": {
+        "type": "REPLACE_MONSTER",
+        "source": "USER_HAND",
+        "discardEnhancements": true,
+        "destination": "DOOR_DISCARD_PILE"
+      }
+    }
+  },
+  {
+    "id": "fuori_pranzo",
+    "name": "Fuori per Pranzo",
+    "description": "Il mostro di questa stanza sta facendo una pausa. Gioca questa carta durante un combattimento: il giocatore che sta fronteggiando il mostro/i li scarta tutti e pesca 2 carte Tesoro immediatamente.",
+    "amount": 1,
+    "image": "",
+    "cardType": "SPECIAL",
+    "deckType": "DUNGEON",
+    "tags": [
+      "SPECIAL"
+    ],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "COMBAT"
+      ],
+      "usableDuring": [
+        "COMBAT"
+      ],
+      "overrides": [],
+      "defaultEffect": {
+        "type": "SEQUENCE",
+        "effects": [
+          {
+            "type": "DISCARD_MONSTERS",
+            "scope": "CURRENT_COMBAT",
+            "endCombat": true,
+            "rewards": {
+              "levels": 0,
+              "treasure": {
+                "amount": 0
+              }
+            }
+          },
+          {
+            "type": "DRAW_CARD",
+            "deck": "TREASURE",
+            "amount": 2,
+            "recipient": "FIGHTING_PLAYER"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "baro",
+    "name": "Baro",
+    "description": "Metti questa carta assieme ad un Oggetto che hai in gioco, o quando ne giochi uno dalla tua mano. Ora puoi possedere e usare questo oggetto anche se sarebbe contro le regole. Quando scarti o perdi l'Oggetto, perdi anche questa carta.",
+    "amount": 2,
+    "image": "",
+    "cardType": "SPECIAL",
+    "deckType": "DUNGEON",
+    "tags": [
+      "SPECIAL",
+      "PERSISTENT"
+    ],
+    "extra": {
+      "singleUse": false,
+      "allowedTargets": [
+        "ITEM"
+      ],
+      "usableDuring": [
+        "ANY_TIME"
+      ],
+      "overrides": [],
+      "targetOwnership": "USER",
+      "defaultEffect": {
+        "type": "IGNORE_ITEM_RESTRICTIONS",
+        "attachToTarget": true,
+        "discardWithTarget": true,
+        "duration": "UNTIL_ITEM_LOST"
+      }
+    }
+  },
+  {
+    "id": "mostro_errante",
+    "name": "Mostro Errante",
+    "description": "Gioca questa carta insieme a un Mostro dalla tua mano quando qualcuno (compreso te stesso!) si trova in combattimento. Il tuo mostro si unisce a quello che sta già combattendo: somma le loro forze di combattimento. Se il personaggio/i deve fuggire, risolvi i tiri di Fuga separatamente per ciascun mostro, nell'ordine preferito dalla vittima.",
+    "amount": 5,
+    "image": "",
+    "cardType": "SPECIAL",
+    "deckType": "DUNGEON",
+    "tags": [
+      "SPECIAL"
+    ],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "COMBAT"
+      ],
+      "usableDuring": [
+        "COMBAT"
+      ],
+      "overrides": [],
+      "defaultEffect": {
+        "type": "ADD_MONSTER",
+        "source": "USER_HAND",
+        "separateEscapeRolls": true
+      }
+    }
+  }
+]

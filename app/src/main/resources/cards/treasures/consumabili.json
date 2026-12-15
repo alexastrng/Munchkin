@@ -1,0 +1,1336 @@
+[
+  {
+    "id": "pozione_dell_alitosi",
+    "name": "Pozione dell'alitosi",
+    "description": "Utilizzabile una sola volta durante un combattimento. Conferisce +2 a te o a un mostro per quel combattimento. Se usata contro il Naso fluttuante, lo uccide istantaneamente.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 2,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": [
+        {
+          "condition": {
+            "attribute": "target.id",
+            "operator": "EQUALS",
+            "value": "naso_fluttuante"
+          },
+          "effect": {
+            "type": "KILL_MONSTER"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "cozione_della_ponfusione",
+    "name": "Cozione della ponfusione",
+    "description": "Utilizzabile una sola volta durante un combattimento. Conferisce +3 a te o a un mostro per quel combattimento. Se usata contro il Naso fluttuante, lo uccide istantaneamente.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 3,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": [
+        {
+          "condition": {
+            "attribute": "target.id",
+            "operator": "EQUALS",
+            "value": "naso_fluttuante"
+          },
+          "effect": {
+            "type": "KILL_MONSTER"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "palloncini_tanto_carini",
+    "name": "Palloncini tanto carini",
+    "description": "da usare in combattimento per\n distrarre l'avversario:+5 a una delle due\n parti.Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 5,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "caipiranha",
+    "name": "Caipirañha",
+    "description": "Da usare in combattimento:+3 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 500,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 3,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_acida_elettrica_radioattiva",
+    "name": "Pozione acida elettrica radioattiva",
+    "description": "Da usare in combattimento:+5 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 200,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 5,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_velenosa_fiammeggiante",
+    "name": "Pozione velenosa fiammeggiante",
+    "description": "Da usare in combattimento:+3 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 3,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "bevanda_sportiva_dal_gusto_terribile",
+    "name": "Bevanda sportiva dal gusto terribile",
+    "description": "Da usare in combattimento:+2 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 200,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 2,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_del_coraggio_demente",
+    "name": "Pozione del coraggio demente",
+    "description": "Da usare in combattimento:+2 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 2,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "dardo_intelligente",
+    "name": "Dardo intelligente",
+    "description": "Da usare in combattimento:+5 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 300,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 5,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_esplosiva_del_gelo",
+    "name": "Pozione esplosiva del gelo",
+    "description": "Da usare in combattimento:+3 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 3,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_del_sonno",
+    "name": "Pozione del sonno",
+    "description": "Da usare in combattimento:+2 a una \n delle due parti. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO",
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 2,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_dell_invisibilita",
+    "name": "Pozione dell'invisibilità",
+    "description": "Da usare quando si sbaglia un tiro per\n la Fuga:fuggi automaticamente",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 200,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "TIRO_FUGA_FALLITO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "AUTOMATIC_ESCAPE",
+        "scope": "TENTATIVO_FUGA_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "papera_di_earl",
+    "name": "Papera di Earl",
+    "description": "Earl è felice di darti la sua papera,\n se la vuoi!(se non la vuoi scarta questa carta senza tirare un dado).\n\n Tira un dado d20, se esce 2 o meno, perdi un livello,\n 6 o più alto guadagni un livello,\n con qualunque altro riultato pesca un tesoro scopertoe una carta porta coperta.\n Ora scarta questa carta",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "OPTIONAL",
+        "onDecline": {
+          "type": "NO_EFFECT"
+        },
+        "onAccept": {
+          "type": "ROLL_DIE",
+          "sides": 20,
+          "outcomes": [
+            {
+              "min": 1,
+              "max": 2,
+              "effects": [
+                {
+                  "type": "MODIFY_LEVEL",
+                  "amount": -1
+                }
+              ]
+            },
+            {
+              "min": 3,
+              "max": 5,
+              "effects": [
+                {
+                  "type": "DRAW_CARD",
+                  "deck": "TESORO",
+                  "amount": 1,
+                  "visibility": "PUBBLICA"
+                },
+                {
+                  "type": "DRAW_CARD",
+                  "deck": "PORTA",
+                  "amount": 1,
+                  "visibility": "PRIVATA"
+                }
+              ]
+            },
+            {
+              "min": 6,
+              "max": 20,
+              "effects": [
+                {
+                  "type": "MODIFY_LEVEL",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lampada_magica",
+    "name": "Lampada magica",
+    "description": "Utilizzabile solo durante il tuo turno. Fa svanire un singolo mostro, anche dopo un tiro di fuga fallito, prima che ti acchiappi. Se era l'unico mostro che fronteggiavi, ottieni il suo Tesoro senza guadagnare livelli. Uso singolo.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO",
+        "TIRO_FUGA_FALLITO"
+      ],
+      "allowedTargets": [
+        "MOSTRO"
+      ],
+      "usageConditions": [
+        {
+          "attribute": "isOwnTurn",
+          "operator": "EQUALS",
+          "value": true
+        }
+      ],
+      "defaultEffect": {
+        "type": "REMOVE_MONSTER",
+        "cancelPendingEscapeFailure": true,
+        "rewards": {
+          "levels": 0,
+          "treasure": {
+            "source": "MOSTRO_BERSAGLIO",
+            "condition": {
+              "attribute": "combat.monsterCountBeforeEffect",
+              "operator": "EQUALS",
+              "value": 1
+            }
+          }
+        }
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "bacchetta_della_rabdomanzia",
+    "name": "Bacchetta della rabdomanzia",
+    "description": "Scegli una carta dalla pila degli scarti Porta o Tesoro e aggiungila alla tua mano. Poi scarta questa carta.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "RETRIEVE_DISCARDED_CARD",
+        "sourcePiles": [
+          "SCARTI_PORTA",
+          "SCARTI_TESORO"
+        ],
+        "amount": 1,
+        "selection": "SCELTA_GIOCATORE",
+        "destination": "MANO_UTILIZZATORE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "anello_del_desiderio",
+    "name": "Anello del desiderio",
+    "description": "Annulla una Maledizione o una Trappola. Utilizzabile in ogni momento. Uso singolo.",
+    "amount": 3,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "QUALSIASI_MOMENTO"
+      ],
+      "allowedTargets": [
+        "MALEDIZIONE",
+        "TRAPPOLA",
+        "EFFETTO_RIMOVIBILE_CON_ANELLO_DEL_DESIDERIO"
+      ],
+      "defaultEffect": {
+        "type": "CANCEL_EFFECT"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "dado_appesantito",
+    "name": "Dado appesantito",
+    "description": "Giocabile subito dopo un tuo tiro di dado, effettuato per qualsiasi motivo. Scegli una faccia del dado: quel numero sostituisce il risultato ottenuto. Uso singolo.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "DOPO_TIRO_DADO"
+      ],
+      "allowedTargets": [
+        "TIRO_DADO"
+      ],
+      "usageConditions": [
+        {
+          "attribute": "isOwnRoll",
+          "operator": "EQUALS",
+          "value": true
+        }
+      ],
+      "defaultEffect": {
+        "type": "SET_ROLL_RESULT",
+        "selection": "SCELTA_GIOCATORE",
+        "allowedRange": {
+          "min": 1,
+          "maxFrom": "target.sides"
+        }
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_del_cambio_sesso",
+    "name": "Pozione del cambio sesso",
+    "description": "da usare su se stessi in qualunque momento per cambiare sesso. Uso singolo, non c'è nessuna penalità in combattimento per usare questa pozione.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 600,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "QUALSIASI_MOMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "CHANGE_GENDER",
+        "combatPenalty": 0
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_pollimorfica",
+    "name": "Pozione pollimorfica",
+    "description": "da usare in combattimento: trasforma un mostro in un pappagallo lasciando il tesoro a terra. Uso singolo.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 1300,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "MOSTRO"
+      ],
+      "defaultEffect": {
+        "type": "TRANSFORM_MONSTER",
+        "form": "PAPPAGALLO",
+        "removeFromCombat": true,
+        "rewards": {
+          "levels": 0,
+          "treasure": {
+            "source": "MOSTRO_BERSAGLIO",
+            "destination": "TERRA"
+          }
+        }
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "muro_istantaneo",
+    "name": "Muro istantaneo",
+    "description": "Permette una Fuga istantanea, per uno o due giocatori, da un qualsiasi combattimento. Uso singolo.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 300,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "PARTECIPANTE_AL_COMBATTIMENTO"
+      ],
+      "targetCount": {
+        "min": 1,
+        "max": 2
+      },
+      "defaultEffect": {
+        "type": "AUTOMATIC_ESCAPE",
+        "scope": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_di_amicizia",
+    "name": "Pozione di amicizia",
+    "description": "Da usare in combattimento: scarta tutti i mostri presenti nel combattimento. Non si ottengono tesori ma il giocatore può svuotare la stanza. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 200,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "COMBATTIMENTO"
+      ],
+      "defaultEffect": {
+        "type": "DISCARD_MONSTERS",
+        "scope": "COMBATTIMENTO_CORRENTE",
+        "endCombat": true,
+        "rewards": {
+          "levels": 0,
+          "treasure": {
+            "amount": 0
+          }
+        },
+        "followUp": {
+          "type": "ALLOW_LOOT_ROOM",
+          "recipient": "GIOCATORE_DI_TURNO"
+        }
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "tesoro",
+    "name": "Tesoro!",
+    "description": "Pesca immediatamente altre 3 carte Tesoro: coperte se hai pescato questa carta coperta, altrimenti mostrale a tutti.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "trigger": "ON_DRAW",
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "DRAW_CARD",
+        "deck": "TESORO",
+        "amount": 3,
+        "visibilityFrom": "trigger.visibility"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "fiaschetta_di_colla",
+    "name": "Fiaschetta di colla",
+    "description": "Da usare quando qualcuno riesce a fuggire da un combattimento per qualsiasi ragione. Il tiro per la Fuga andrà rifatto (anche se prima il successo era automatico). Uso singolo.",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "DOPO_FUGA_RIUSCITA"
+      ],
+      "allowedTargets": [
+        "TENTATIVO_FUGA"
+      ],
+      "defaultEffect": {
+        "type": "FORCE_ESCAPE_ROLL",
+        "scope": "TENTATIVO_FUGA_CORRENTE",
+        "replacePreviousResult": true,
+        "ignorePreviousAutomaticSuccess": true
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "rubi_una_livella",
+    "name": "Rubi una Livella",
+    "description": "Scegli un giocatore a cui rubare un Livello: tu sali di uno, lui scende di uno",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "ALTRO_GIOCATORE"
+      ],
+      "defaultEffect": {
+        "type": "TRANSFER_LEVEL",
+        "amount": 1,
+        "source": "GIOCATORE_BERSAGLIO",
+        "recipient": "UTILIZZATORE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "doppelganger",
+    "name": "Doppelgänger",
+    "description": "evoca il tuo doppio identico che combatte al tuo fianco, così da duplicare il tuo livello e i tuoi bonus; puoi usare il Doppelgänger soltanto se sei l'unico giocatore presente in combattimento. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "usageConditions": [
+        {
+          "attribute": "isCombatParticipant",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "attribute": "combat.playerCount",
+          "operator": "EQUALS",
+          "value": 1
+        }
+      ],
+      "defaultEffect": {
+        "type": "MULTIPLY_COMBAT_STRENGTH",
+        "multiplier": 2,
+        "components": [
+          "LIVELLO",
+          "BONUS_COMBATTIMENTO"
+        ],
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "polvere_restringente",
+    "name": "Polvere restringente",
+    "description": "Da usare nel proprio turno per trasformare qualunque oggetto GRANDE(non importa a chi appartiene)in un oggetto PICCOLO. il cambio è permanente a meno che non venga invertito da unanello del desiderio",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "OGGETTO"
+      ],
+      "targetOwnership": "QUALSIASI_GIOCATORE",
+      "usageConditions": [
+        {
+          "attribute": "isOwnTurn",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "attribute": "target.size",
+          "operator": "EQUALS",
+          "value": "GRANDE"
+        }
+      ],
+      "defaultEffect": {
+        "type": "SET_ITEM_SIZE",
+        "size": "PICCOLO",
+        "scope": "ISTANZA_OGGETTO_BERSAGLIO",
+        "duration": "PERMANENTE",
+        "tags": [
+          "EFFETTO_RIMOVIBILE_CON_ANELLO_DEL_DESIDERIO"
+        ],
+        "removableBy": [
+          "anello_del_desiderio"
+        ]
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "ride_bene_chi_ride_ultimo",
+    "name": "Ride bene chi ride ultimo",
+    "description": "Metti questa carta di fronte a te appena la ottieni. Non conta come oggetto e non può essere venduta, scambiata o rubata. Se e quando Muori, avanzi di livello immediatamente e scarti questa carta. Questo PUO' essere il Livello vincente",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "PERSISTENTE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "countsAsItem": false,
+      "canSell": false,
+      "canTrade": false,
+      "canSteal": false,
+      "onObtain": {
+        "type": "TRANSFER_CARD",
+        "destination": "AREA_DI_GIOCO_PROPRIETARIO",
+        "visibility": "PUBBLICA"
+      },
+      "activeZone": "AREA_DI_GIOCO_PROPRIETARIO",
+      "trigger": "ON_OWNER_DEATH",
+      "resolveBefore": "DISCARD_CARDS_ON_DEATH",
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1,
+        "allowWinningLevel": true
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "acqua_altissima_purissima_fichissima",
+    "name": "Acqua altissima, purissima, fichissima",
+    "description": "Da usare in combattimento per aiutare soltanto gli elfi: ogni elfo in combattimento riceve un bonus di +2. Uso singolo",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 100,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "PARTECIPANTE_AL_COMBATTIMENTO"
+      ],
+      "selection": "TUTTI_I_BERSAGLI_VALIDI",
+      "targetFilter": [
+        {
+          "attribute": "target.race",
+          "operator": "IN",
+          "value": [
+            "elfo"
+          ]
+        }
+      ],
+      "defaultEffect": {
+        "type": "COMBAT_BONUS",
+        "amount": 2,
+        "duration": "COMBATTIMENTO_CORRENTE"
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "invochi_regole_oscure",
+    "name": "Invochi regole oscure",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "pozione_del_machismo_globale",
+    "name": "Pozione del machismo globale",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "corrompi_il_master_col_cibo",
+    "name": "Corrompi il master col cibo",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "derubi_il_tuo_stesso_tempio",
+    "name": "Derubi il tuo stesso tempio",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "uccidi_qualche_nazista",
+    "name": "Uccidi qualche nazista",
+    "description": "perche OGNI gioco è migliore se puoi uccidere qualche nazista, e tu avanzi di livello!",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "mutili_i_cadaveri",
+    "name": "Mutili i cadaveri",
+    "description": "questa carta può essere usata soltanto al termine di un combattimento, ma non si deve trattare per forza del tuo combattimento. Avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "usableDuring": [
+        "FINE_COMBATTIMENTO"
+      ],
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "piagnucoli_col_master",
+    "name": "Piagnucoli col master",
+    "description": "Non puoi fare uso di questa carta se sei il più alto di Livello, o alla pari con il più alto. Avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "usageConditions": [
+        {
+          "attribute": "isHighestLevel",
+          "operator": "EQUALS",
+          "value": false
+        }
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "costume_come_il_tuo_personaggio",
+    "name": "Costume come il tuo personaggio",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "cuoci_un_formicaio",
+    "name": "Cuoci un formicaio",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "vantaggioso_errore_di_calcolo",
+    "name": "Vantaggioso errore di calcolo",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "1000_pezzi_oro",
+    "name": "1000 pezzi d'oro",
+    "description": "avanzi di livello",
+    "amount": 2,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  },
+  {
+    "id": "eruzione_vulcanica_sotto_la_citta_nemica",
+    "name": "Eruzione vulcanica sotto la città nemica",
+    "description": "avanzi di livello",
+    "amount": 1,
+    "image": "",
+    "tags": [
+      "CONSUMABILE"
+    ],
+    "value": 0,
+    "slot": "NESSUNO",
+    "handsRequired": 0,
+    "combatBonus": 0,
+    "restrictions": [],
+    "extra": {
+      "singleUse": true,
+      "allowedTargets": [
+        "SE_STESSO"
+      ],
+      "defaultEffect": {
+        "type": "MODIFY_LEVEL",
+        "amount": 1
+      },
+      "overrides": []
+    }
+  }
+]
